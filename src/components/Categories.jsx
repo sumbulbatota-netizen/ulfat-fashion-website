@@ -1,4 +1,4 @@
- function Categories({ onSelect }) {
+ function Categories({ onSelect, addToCart, onOrder  }) {
  const products = [
     {
       id: 101,
@@ -101,6 +101,12 @@
             <h3>{product.name}</h3>
             <p>{product.category}</p>
             <p className="price">${product.price}.00</p>
+           <button className="add-cart-btn" onClick={(e) => { e.stopPropagation(); addToCart(product); }}>
+  Add to Cart
+</button>
+<button className="order-btn" onClick={(e) => { e.stopPropagation(); onOrder(product); }}>
+  Order Now
+</button>
           </div>
         ))}
       </div>
