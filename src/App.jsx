@@ -17,15 +17,30 @@ function App() {
   function addToCart(item) {
     const alreadyAdded = cartItems.find((cartItem) => cartItem.id === item.id)
     if (alreadyAdded) {
+      setCartItems(cartItems.map((cartItem) =>
+        cartItem.id === item.id
+          ? { ...cartItem, quantity: (cartItem.quantity || 1) + 1 }
+          : cartItem
+      ))
       return
     }
-    setCartItems([...cartItems, item])
+    setCartItems([...cartItems, { ...item, quantity: 1 }])
+  }
+
+  function updateQuantity(id, quantity) {
+    if (quantity < 1) {
+      removeFromCart(id)
+      return
+    }
+    setCartItems(cartItems.map((item) =>
+      item.id === id ? { ...item, quantity } : item
+    ))
   }
 
   function orderNow(item) {
     addToCart(item)
     alert('Order placed for ' + item.name)
-    window.location.hash = 'cart'
+    setPage('cart')
   }
 
   function removeFromCart(id) {
@@ -35,10 +50,11 @@ function App() {
   return (
     <div>
       <Header
-        cartCount={cartItems.length}
+        cartCount={cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0)}
         onSearch={(text) => { setSearchText(text); setPage('home')}}
         onShowHome={() => setPage('home')}
         onShowContact={() => setPage('contact')}
+        onShowCart={() => setPage('cart')}
       />
       {page === 'contact' && (
         <Contact onShowHome={() => setPage('home')} />
@@ -53,8 +69,16 @@ function App() {
             addToCart={addToCart}
             onOrder={orderNow}
           />
-          <Cart cartItems={cartItems} onRemove={removeFromCart} />
+          
         </div>
+      )}
+      {page === 'cart' && (
+        <Cart
+          cartItems={cartItems}
+          onRemove={removeFromCart}
+          onUpdate={updateQuantity}
+          onShowHome={() => setPage('home')}
+        />
       )}
       <Footer />
     </div>
