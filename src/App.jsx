@@ -77,6 +77,7 @@ function App() {
           cartItems={cartItems}
           onRemove={removeFromCart}
           onUpdate={updateQuantity}
+          onClear={() => setCartItems([])}
           onShowHome={() => setPage('home')}
         />
       )}
