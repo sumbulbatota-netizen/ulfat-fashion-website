@@ -46,7 +46,7 @@ function App() {
       {page === 'home' && (
         <div>
           <Hero />
-          <Categories onSelect={setSelectedCategory} />
+          <Categories addToCart={addToCart} onOrder={orderNow} onSelect={setSelectedCategory} />
           <Products
             selectedCategory={selectedCategory}
             searchText={searchText}
