@@ -588,3 +588,19 @@ body {
   }
 
 }
+@media (max-width: 768px) {
+  .categories {
+    padding: 24px 16px;
+  }
+  .category-list {
+    gap: 12px;
+  }
+  .category-card {
+    width: calc(50% - 6px);
+    height: 130px;
+  }
+  .category-text {
+    left: 10px;
+    bottom: 8px;
+  }
+}
