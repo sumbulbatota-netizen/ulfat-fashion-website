@@ -604,3 +604,21 @@ body {
     bottom: 8px;
   }
 }
+@media (max-width: 768px) {
+  section {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box;
+  }
+  h2 {
+    font-size: 30px !important;
+  }
+  .categories-grid,
+  .products-grid {
+    gap: 12px !important;
+  }
+  img {
+    max-width: 100%;
+  }
+}
+
